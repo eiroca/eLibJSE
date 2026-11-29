@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Set;
 import org.slf4j.Logger;
 import net.eiroca.library.core.Helper;
+import net.eiroca.library.core.LibStr;
 import net.eiroca.library.system.Logs;
 
 public class CSVMap implements ICSVReader {
@@ -62,7 +63,12 @@ public class CSVMap implements ICSVReader {
       }
       bw.write(CSV.LF);
       for (final Map.Entry<String, String> e : data.entrySet()) {
-        bw.write(e.getKey() + csvSeparatorChar + e.getValue() + CSV.LF);
+        StringBuilder sb = new StringBuilder();
+        LibStr.escape(sb, e.getKey(), csvSeparatorChar);
+        sb.append(csvSeparatorChar);
+        LibStr.escape(sb, e.getValue(), csvSeparatorChar);
+        sb.append(CSV.LF);
+        bw.write(sb.toString());
       }
     }
     catch (final IOException e) {

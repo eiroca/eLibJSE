@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2025 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -107,13 +107,17 @@ public class BulkSenderThread implements Runnable {
     }
     catch (final IOException e) {
       BulkSenderThread.logger.warn("Sending error " + e.getMessage(), e);
-      Helper.close(httpclient);
-      httpclient = null;
-      httpclient = getHttpClient();
+      renewClient();
     }
   }
 
-  public CloseableHttpClient getHttpClient() {
+  public synchronized void renewClient() {
+    Helper.close(httpclient);
+    httpclient = null;
+    httpclient = getHttpClient();
+  }
+
+  public synchronized CloseableHttpClient getHttpClient() {
     if (httpclient == null) {
       try {
         httpclient = HttpClientHelper.createAcceptAllClient(null);

@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import net.eiroca.library.core.Helper;
 import net.eiroca.library.core.LibReflection;
 import net.eiroca.library.core.LibStr;
 
@@ -83,10 +84,15 @@ public class Parameters {
   public boolean saveConfig(final String path) {
     final Properties x = new Properties();
     saveConfig(x, null, false);
-    OutputStream output;
+    OutputStream output = null;
     try {
-      output = new FileOutputStream(path);
-      x.store(output, null);
+      try {
+        output = new FileOutputStream(path);
+        x.store(output, null);
+      }
+      finally {
+        Helper.close(output);
+      }
     }
     catch (final Exception e) {
       return false;

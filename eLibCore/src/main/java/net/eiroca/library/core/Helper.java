@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -181,6 +181,18 @@ final public class Helper {
 
   final public static double getDouble(final String val, final double defVal) {
     double result = defVal;
+    try {
+      if (LibStr.isNotEmptyOrNull(val)) {
+        result = Double.parseDouble(val);
+      }
+    }
+    catch (final NumberFormatException e) {
+    }
+    return result;
+  }
+
+  final public static Double getDouble(final String val) {
+    Double result = null;
     try {
       if (LibStr.isNotEmptyOrNull(val)) {
         result = Double.parseDouble(val);

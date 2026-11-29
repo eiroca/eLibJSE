@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -142,7 +142,7 @@ public class DBQuery {
         readColNum = new int[readColName.length];
         for (int i = 0; i < readColNum.length; i++) {
           readColNum[i] = -1;
-          for (final int j = 1; j <= metadata.getColumnCount(); i++) {
+          for (int j = 1; j <= metadata.getColumnCount(); j++) {
             if (readColName[i].equalsIgnoreCase(metadata.getColumnTypeName(j))) {
               readColNum[i] = j + 1;
               break;

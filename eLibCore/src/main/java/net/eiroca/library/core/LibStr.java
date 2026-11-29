@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -373,6 +373,33 @@ final public class LibStr {
       }
     }
     return map;
+  }
+
+  public static void escapeQuote(StringBuilder sb, Object p) {
+    if (p == null) return;
+    String s = String.valueOf(p);
+    for (int i = 0; i < s.length(); i++) {
+      char c = s.charAt(i);
+      if (c != '\'') {
+        sb.append(c);
+      }
+      else {
+        sb.append("''");
+      }
+    }
+  }
+
+  public static void escape(StringBuilder sb, String s, char quote) {
+    if (s == null) return;
+    for (int i = 0; i < s.length(); i++) {
+      char c = s.charAt(i);
+      if (c != quote) {
+        sb.append(c);
+      }
+      else {
+        sb.append(quote).append(quote);
+      }
+    }
   }
 
 }

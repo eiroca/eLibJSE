@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -105,7 +105,7 @@ public class LibFormat {
       }
     }
     if (negated) {
-      if (Math.abs(val) < 0.000001) {
+      if ((val == null) || (Math.abs(val) < 0.000001)) {
         val = 1.0;
       }
       else {

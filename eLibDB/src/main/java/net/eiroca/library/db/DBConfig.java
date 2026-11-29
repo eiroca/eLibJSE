@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -246,8 +246,12 @@ public class DBConfig {
       }
       else if (SQLType.equals(DBConfig.TYPE_ORACLE)) {
         final Properties props = new Properties();
-        props.setProperty(DBConfig.ORACLE_NET_USER, username);
-        props.setProperty(DBConfig.ORACLE_NET_PASSWORD, password);
+        if (username != null) {
+          props.setProperty(DBConfig.ORACLE_NET_USER, username);
+        }
+        if (password != null) {
+          props.setProperty(DBConfig.ORACLE_NET_PASSWORD, password);
+        }
         props.setProperty(DBConfig.ORACLE_NET_CONNECT_TIMEOUT, String.valueOf(timeoutConnect));
         con = DriverManager.getConnection(connectionUrl, props);
       }

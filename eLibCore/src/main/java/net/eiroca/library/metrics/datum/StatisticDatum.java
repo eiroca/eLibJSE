@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -75,6 +75,8 @@ public class StatisticDatum implements IDatum {
 
   @Override
   public void init(final double defVal) {
+    last = defVal;
+    first = defVal;
     count = 0;
     min = 0.0;
     max = 0.0;
@@ -141,7 +143,7 @@ public class StatisticDatum implements IDatum {
 
   @Override
   public String toString() {
-    return String.format("CNT=%d, AVG=%.2f, MIN=%.2f, MAX=%.2f", count, count > 0 ? (sumX / count) : "N.A.", min, max);
+    return String.format("CNT=%d, AVG=%.2f, MIN=%.2f, MAX=%.2f", count, count > 0 ? (sumX / count) : 0.0, min, max);
   }
 
   public int getCount() {

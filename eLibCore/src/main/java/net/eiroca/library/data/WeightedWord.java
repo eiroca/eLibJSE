@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -51,6 +51,16 @@ public class WeightedWord {
     }
     else if (!word.equals(other.word)) { return false; }
     return true;
+  }
+
+  @Override
+  public int hashCode() {
+    final int prime = 31;
+    int result = 1;
+    final long bits = Double.doubleToLongBits(weight);
+    result = (prime * result) + (int)(bits ^ (bits >>> 32));
+    result = (prime * result) + ((word == null) ? 0 : word.hashCode());
+    return result;
   }
 
 }

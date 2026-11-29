@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -165,14 +165,11 @@ public abstract class BaseAction implements IAction<ActionData, ReturnObject>, I
     final IMetric<?> m = mResult.getSplitting(BaseAction.SPLIT_GROUP);
     for (int i = 0; i < metricNames.length; i++) {
       final String name = metricNames[i];
-      Double d;
+      Double d = null;
       if (i < numVal) {
-        d = Helper.getDouble(returnedValues[i], Double.NaN);
+        d = Helper.getDouble(returnedValues[i]);
       }
-      else {
-        d = Double.NaN;
-      }
-      if (d != Double.NaN) {
+      if (d != null) {
         m.getSplitting(name).setValue(d);
       }
     }

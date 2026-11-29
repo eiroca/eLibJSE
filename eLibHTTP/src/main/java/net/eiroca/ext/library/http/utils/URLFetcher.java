@@ -1,6 +1,6 @@
 /**
  *
- * Copyright (C) 1999-2021 Enrico Croce - AGPL >= 3.0
+ * Copyright (C) 1999-2026 Enrico Croce - AGPL >= 3.0
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the
  * GNU Affero General Public License as published by the Free Software Foundation, either version 3
@@ -215,8 +215,8 @@ public class URLFetcher implements AutoCloseable {
     if (user != null) {
       final int idx = user.indexOf("\\");
       if (idx > 0) {
-        user = user.substring(idx + 1);
         domain = user.substring(0, idx);
+        user = user.substring(idx + 1);
       }
     }
     String localhostname;
