@@ -83,7 +83,7 @@ public class SchedulerThread extends Thread {
   public long taskCheck(final long currentMillis) {
     long minNextRun = Long.MAX_VALUE;
     final List<Task> tasksToRun = new ArrayList<>();
-    if (state.weakCompareAndSet(SchedulerState.IDLE, SchedulerState.CHECKING)) {
+    if (state.weakCompareAndSetPlain(SchedulerState.IDLE, SchedulerState.CHECKING)) {
       scheduler.onBeforeChecking();
       synchronized (tasks) {
         for (final Task t : tasks) {
@@ -101,7 +101,7 @@ public class SchedulerThread extends Thread {
         }
       }
     }
-    if (state.weakCompareAndSet(SchedulerState.CHECKING, SchedulerState.EXECURTING)) {
+    if (state.weakCompareAndSetPlain(SchedulerState.CHECKING, SchedulerState.EXECURTING)) {
       scheduler.onBeforeExecuting();
       for (final Task t : tasksToRun) {
         try {
@@ -112,7 +112,7 @@ public class SchedulerThread extends Thread {
         }
       }
     }
-    if (!state.weakCompareAndSet(SchedulerState.EXECURTING, SchedulerState.IDLE)) {
+    if (!state.weakCompareAndSetPlain(SchedulerState.EXECURTING, SchedulerState.IDLE)) {
       minNextRun = Long.MAX_VALUE;
     }
     return (minNextRun == Long.MAX_VALUE) ? currentMillis + minDelay : minNextRun;

@@ -52,7 +52,7 @@ public class LongParameter extends Parameter<Long> {
     }
     else {
       try {
-        value = new Long(strValue.trim());
+        value = Long.parseLong(strValue.trim());
       }
       catch (final NumberFormatException e) {
         value = getDefault();

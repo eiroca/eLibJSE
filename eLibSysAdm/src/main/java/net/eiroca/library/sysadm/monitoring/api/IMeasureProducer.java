@@ -16,6 +16,8 @@
  **/
 package net.eiroca.library.sysadm.monitoring.api;
 
-public interface IMeasureProducer extends Runnable, IContextEnabled {
+import net.eiroca.library.system.IContext;
+
+public interface IMeasureProducer extends Runnable, IContextEnabled<IContext> {
 
 }

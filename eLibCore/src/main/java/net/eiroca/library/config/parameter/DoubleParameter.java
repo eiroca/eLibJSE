@@ -47,7 +47,7 @@ public class DoubleParameter extends Parameter<Double> {
     }
     else {
       try {
-        value = new Double(strValue.trim());
+        value = Double.parseDouble(strValue.trim());
       }
       catch (final NumberFormatException e) {
         value = getDefault();

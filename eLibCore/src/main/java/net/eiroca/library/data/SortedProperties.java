@@ -40,6 +40,11 @@ public class SortedProperties extends Properties {
   }
 
   @Override
+  public synchronized void putAll(Map<?, ?> t) {
+    properties.putAll(t);
+  }
+
+  @Override
   public Object remove(final Object key) {
     return properties.remove(key);
   }
@@ -82,6 +87,16 @@ public class SortedProperties extends Properties {
   @Override
   public String toString() {
     return properties.toString();
+  }
+
+  @Override
+  public boolean isEmpty() {
+    return properties.isEmpty();
+  }
+
+  @Override
+  public boolean containsValue(Object value) {
+    return properties.containsValue(value);
   }
 
 }

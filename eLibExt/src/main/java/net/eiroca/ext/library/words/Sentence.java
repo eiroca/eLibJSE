@@ -25,8 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import org.languagetool.JLanguageTool;
-import org.languagetool.language.AmericanEnglish;
-import org.languagetool.language.Italian;
+import org.languagetool.Languages;
 import org.languagetool.rules.Rule;
 import org.languagetool.rules.RuleMatch;
 import org.languagetool.rules.spelling.SpellingCheckRule;
@@ -63,7 +62,7 @@ public class Sentence {
 
     @Override
     protected JLanguageTool initialValue() {
-      final JLanguageTool tool = new JLanguageTool(new Italian());
+      final JLanguageTool tool = new JLanguageTool(Languages.getLanguageForShortCode("it-IT"));
       for (final Rule rule : tool.getAllActiveRules()) {
         if (!(rule instanceof SpellingCheckRule)) {
           tool.disableRule(rule.getId());
@@ -77,7 +76,7 @@ public class Sentence {
 
     @Override
     protected JLanguageTool initialValue() {
-      final JLanguageTool tool = new JLanguageTool(new AmericanEnglish());
+      final JLanguageTool tool = new JLanguageTool(Languages.getLanguageForShortCode("en-US"));
       for (final Rule rule : tool.getAllActiveRules()) {
         if (!(rule instanceof SpellingCheckRule)) {
           tool.disableRule(rule.getId());

@@ -16,6 +16,7 @@
  **/
 package net.eiroca.library.diagnostics.actions;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -85,9 +86,9 @@ public abstract class BaseAction implements IAction<ActionData, ReturnObject>, I
     final String converterName = pConverter.get();
     if (BaseAction.converters.containsKey(converterName)) {
       try {
-        converter = BaseAction.converters.get(converterName).newInstance();
+        converter = BaseAction.converters.get(converterName).getDeclaredConstructor().newInstance();
       }
-      catch (InstantiationException | IllegalAccessException e) {
+      catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
         converter = new BaseConverter();
       }
     }

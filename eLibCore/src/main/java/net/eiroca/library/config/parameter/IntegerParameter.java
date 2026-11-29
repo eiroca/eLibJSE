@@ -55,7 +55,7 @@ public class IntegerParameter extends Parameter<Integer> {
     }
     else {
       try {
-        value = new Integer(strValue.trim());
+        value = Integer.parseInt(strValue.trim());
         if ((value < minVal) || (value > maxVal)) {
           value = getDefault();
         }

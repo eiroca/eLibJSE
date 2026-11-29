@@ -19,8 +19,9 @@ package net.eiroca.library.sysadm.monitoring.api;
 import java.util.SortedMap;
 import net.eiroca.library.metrics.MetricMetadata;
 import net.eiroca.library.metrics.datum.IDatum;
+import net.eiroca.library.system.IContext;
 
-public interface IMeasureConsumer extends IContextEnabled {
+public interface IMeasureConsumer extends IContextEnabled<IContext> {
 
   public boolean exportDatum(SortedMap<String, Object> metadata, MetricMetadata metricInfo, final IDatum datum);
 

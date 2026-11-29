@@ -3,7 +3,7 @@
   <name>eLib for JSE</name>
   <groupId>net.eiroca</groupId>
   <artifactId>eLibJSE</artifactId>
-  <version>1.17.3</version>
+  <version>1.17.4</version>
   <packaging>pom</packaging>
   <organization>
     <name>net.eiroca</name>
@@ -14,9 +14,9 @@
     <jdk.version>17</jdk.version>
     <!-- library internal  -->
     <cavour.version>0.0.1</cavour.version>
-    <eJDBCDrivers.version>1.${jdk.version}.3</eJDBCDrivers.version>
-    <eLib.version>1.${jdk.version}.3</eLib.version>
-    <eLicense.version>1.${jdk.version}.3</eLicense.version>
+    <eJDBCDrivers.version>1.${jdk.version}.4</eJDBCDrivers.version>
+    <eLib.version>1.${jdk.version}.4</eLib.version>
+    <eLicense.version>1.${jdk.version}.4</eLicense.version>
     <!-- library external  -->
     <activemq.version>5.7.0</activemq.version>
     <asynchbase.version>1.8.2</asynchbase.version>
@@ -25,12 +25,12 @@
     <checkstyle.tool.version>8.45.1</checkstyle.tool.version>
     <codehaus.jackson.version>1.9.13</codehaus.jackson.version>
     <commons-cli.version>1.11.0</commons-cli.version>
-    <commons-codec.version>1.22.0</commons-codec.version>
+    <commons-codec.version>1.23.0</commons-codec.version>
     <commons-collections.version>3.2.2</commons-collections.version>
     <commons-compress.version>1.27.1</commons-compress.version>
     <commons-dbcp.version>2.13.0</commons-dbcp.version>
     <commons-io.version>2.18.0</commons-io.version>
-    <commons-lang3.version>3.20.0</commons-lang3.version>
+    <commons-lang3.version>3.22.0</commons-lang3.version>
     <commons-logging.version>1.2</commons-logging.version>
     <commons-text.version>1.15.0</commons-text.version>
     <curator.version>5.7.1</curator.version>
@@ -42,11 +42,11 @@
     <fasterxml.jackson.version>2.13.2</fasterxml.jackson.version>
     <fest-reflect.version>1.4</fest-reflect.version>
     <findbugs.version>3.0.1</findbugs.version>
-    <freemarker.version>2.3.34</freemarker.version>
+    <freemarker.version>2.3.35</freemarker.version>
     <geronimo-jms.version>1.1.1</geronimo-jms.version>
     <googleauth.version>1.5.0</googleauth.version>
-    <gson.version>2.14.0</gson.version>
-    <guava.version>33.6.0-jre</guava.version>
+    <gson.version>2.15.0</gson.version>
+    <guava.version>33.8.0-jre</guava.version>
     <hadoop.version>3.2.2</hadoop.version>
     <hadoop3.version>3.2.2</hadoop3.version>
     <hbase.version>2.5.3-hadoop3</hbase.version>
@@ -54,34 +54,35 @@
     <hbase2.version>2.5.3-hadoop3</hbase2.version>
     <hibernate.version>5.6.14.Final</hibernate.version>
     <hive.version>3.1.2</hive.version>
-    <httpclient5.version>5.6.1</httpclient5.version>
-    <httpcore5.version>5.3.1</httpcore5.version>
     <httpclient.version>4.5.14</httpclient.version>
-    <io.javalin.version>7.2.2</io.javalin.version>
+    <httpclient5.version>5.6.5</httpclient5.version>
+    <httpcore5.version>5.3.1</httpcore5.version>
+    <io.javalin.version>7.2.4</io.javalin.version>
     <ipaddress.version>5.6.2</ipaddress.version>
     <irclib.version>1.10</irclib.version>
     <jackson.version>1.9.13</jackson.version>
+    <jakarta.mail.version>2.0.5</jakarta.mail.version>
     <jcifs-ng.version>2.1.10</jcifs-ng.version>
     <jdom.version>1.1.3</jdom.version>
-    <jedis.version>7.5.2</jedis.version>
+    <jedis.version>8.0.2</jedis.version>
     <jersey.version>1.8</jersey.version>
     <jetty.version>9.4.51.v20230217</jetty.version>
     <joda-time.version>2.9.9</joda-time.version>
-    <json.version>20260522</json.version>
+    <json.version>20260814</json.version>
     <junit.version>4.13.2</junit.version>
     <kafka.version>2.3.1</kafka.version>
     <kite.version>1.1.0</kite.version>
     <kudu.version>1.10.0</kudu.version>
     <languagetool.version>6.8</languagetool.version> <!-- max ver. -->
     <lifecycle-mapping.version>1.0.0</lifecycle-mapping.version>
-    <log4j.version>2.26.0</log4j.version>
+    <log4j.version>2.26.1</log4j.version>
     <mapdb.version>0.9.9</mapdb.version>
     <mina.version>2.1.10</mina.version>
     <mockito.version>1.9.0</mockito.version>
     <netty.version>4.1.116.Final</netty.version>
     <os.maven.version>1.5.0.Final</os.maven.version>
     <parquet.version>1.11.2</parquet.version>
-    <poi.version>5.5.1</poi.version>
+    <poi.version>6.0.0</poi.version>
     <prometheus.version>0.15.0</prometheus.version>
     <protobuf.plugin.version>0.6.1</protobuf.plugin.version>
     <protobuf.version>2.5.0</protobuf.version>
@@ -89,11 +90,11 @@
     <re2j.version>1.8</re2j.version>
     <scala-library.version>2.13.9</scala-library.version>
     <scala.version>2.13</scala.version>
+    <slf4j.version>2.0.20</slf4j.version>
     <slf4j1.version>1.7.36</slf4j1.version>
-    <slf4j2.version>2.0.18</slf4j2.version>
-    <slf4j.version>2.0.18</slf4j.version>
+    <slf4j2.version>2.0.20</slf4j2.version>
     <snappy-java.version>1.1.8.4</snappy-java.version>
-    <soa-model-core.version>2.2.0</soa-model-core.version> <!-- max ver. -->
+    <soa-model-core.version>2.2.0</soa-model-core.version>
     <solr-global.version>4.3.0</solr-global.version>
     <system-rules.version>1.19.0</system-rules.version>
     <thrift.version>0.14.2</thrift.version>
@@ -114,13 +115,13 @@
     <spark.version>2.9.4</spark.version>
     <flume.version>1.7.0</flume.version>
     <!-- drivers -->
-    <postgresql.version>42.7.11</postgresql.version>
+    <postgresql.version>42.7.14</postgresql.version>
     <sqlserver.version>13.4.0.jre11</sqlserver.version>
     <mysql.version>9.7.0</mysql.version>
     <ingres.version>10.2-4.1.10</ingres.version>
     <mongodb.version>3.12.14</mongodb.version>
-    <db2.version>12.1.4.0</db2.version>
-    <oracle.version>23.26.2.0.0</oracle.version>
+    <db2.version>12.1.5.0</db2.version>
+    <oracle.version>23.26.4.0.0</oracle.version>
     <!-- maven  -->
     <mvn-antrun-plugin.version>1.8</mvn-antrun-plugin.version>
     <mvn-assembly-plugin.version>3.2.0</mvn-assembly-plugin.version>
@@ -142,7 +143,7 @@
     <mvn-versions-plugin.version>2.21.0</mvn-versions-plugin.version>
     <!-- compile & test  -->
     <junit.version>4.13.2</junit.version>
-    <servlet.version>3.1.0</servlet.version>
+    <servlet.version>4.0.1</servlet.version>
     <maven.compiler.source>${jdk.version}</maven.compiler.source>
     <maven.compiler.target>${jdk.version}</maven.compiler.target>
   </properties>

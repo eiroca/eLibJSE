@@ -99,7 +99,7 @@ public class LibFormat {
     }
     if (val == null) {
       try {
-        val = new Double(Double.parseDouble(value) * modifier);
+        val = Double.valueOf(Double.parseDouble(value) * modifier);
       }
       catch (final NumberFormatException e) {
       }

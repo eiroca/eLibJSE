@@ -16,6 +16,7 @@
  **/
 package net.eiroca.library.diagnostics.validators;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.Map;
 import net.eiroca.library.diagnostics.CommandException;
@@ -44,9 +45,9 @@ public class GenericValidator extends Validator {
     final String matchContentStr = context.getConfigString(GenericValidator.CONFIG_MATCH_CONTENT, "OFF");
     if (GenericValidator.VALID_RULES.containsKey(matchContentStr)) {
       try {
-        rule = GenericValidator.VALID_RULES.get(matchContentStr).newInstance();
+        rule = GenericValidator.VALID_RULES.get(matchContentStr).getDeclaredConstructor().newInstance();
       }
-      catch (InstantiationException | IllegalAccessException e) {
+      catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
         rule = new Validator();
       }
     }

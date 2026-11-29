@@ -29,7 +29,7 @@ public class POIHelper {
   public static Long getLong(final Row row, final int col) {
     final Cell cell = row.getCell(col, MissingCellPolicy.CREATE_NULL_AS_BLANK);
     if (cell.getCellType() == CellType.NUMERIC) {
-      return new Long((long)cell.getNumericCellValue());
+      return Long.valueOf((long)cell.getNumericCellValue());
     }
     else {
       return null;

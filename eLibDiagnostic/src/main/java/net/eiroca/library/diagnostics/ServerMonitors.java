@@ -60,7 +60,7 @@ public class ServerMonitors {
     if (clazzName == null) {
       clazzName = name;
     }
-    final IServerMonitor obj = (IServerMonitor)Class.forName(clazzName).newInstance();
+    final IServerMonitor obj = (IServerMonitor)Class.forName(clazzName).getDeclaredConstructor().newInstance();
     return obj;
   }
 

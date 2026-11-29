@@ -16,6 +16,7 @@
  **/
 package net.eiroca.library.sysadm.monitoring.sdk.exporter;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import net.eiroca.library.core.Registry;
@@ -43,9 +44,9 @@ public class Exporters {
   public static IExporter newInstance(final String name) {
     IExporter obj = null;
     try {
-      obj = (IExporter)Class.forName(Exporters.registry.value(name)).newInstance();
+      obj = (IExporter)Class.forName(Exporters.registry.value(name)).getDeclaredConstructor().newInstance();
     }
-    catch (InstantiationException | IllegalAccessException | ClassNotFoundException e) {
+    catch (InstantiationException | IllegalAccessException | ClassNotFoundException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
       Logs.ignore(e);
     }
     return obj;

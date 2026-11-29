@@ -16,7 +16,9 @@
  **/
 package net.eiroca.library.sysadm.monitoring.api;
 
-public interface IExporter extends IContextEnabled {
+import net.eiroca.library.system.IContext;
+
+public interface IExporter extends IContextEnabled<IContext> {
 
   public String getId();
 

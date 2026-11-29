@@ -27,7 +27,7 @@ public class WSElement extends Element {
   public WSElement(final String name, final QName qName) {
     this.name = name;
     this.qName = qName;
-  }
+  } 
 
   @Override
   public String getName() {
