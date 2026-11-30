@@ -17,8 +17,8 @@
 package core;
 
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import net.eiroca.library.core.LibParser;
 import net.eiroca.library.data.Tags;
 
@@ -28,80 +28,80 @@ public class TestLibParser {
   public void splitTest1() {
     List<String> res;
     res = LibParser.split("", ',', '\"');
-    Assert.assertTrue(res.size() == 1);
-    Assert.assertTrue(res.get(0).equals(""));
+    Assertions.assertTrue(res.size() == 1);
+    Assertions.assertTrue(res.get(0).equals(""));
   }
 
   @Test
   public void splitTest2() {
     List<String> res;
     res = LibParser.split("A,B,C,", ',', '\"');
-    Assert.assertTrue(res.size() == 4);
-    Assert.assertTrue(res.get(0).equals("A"));
-    Assert.assertTrue(res.get(1).equals("B"));
-    Assert.assertTrue(res.get(2).equals("C"));
-    Assert.assertTrue(res.get(3).equals(""));
+    Assertions.assertTrue(res.size() == 4);
+    Assertions.assertTrue(res.get(0).equals("A"));
+    Assertions.assertTrue(res.get(1).equals("B"));
+    Assertions.assertTrue(res.get(2).equals("C"));
+    Assertions.assertTrue(res.get(3).equals(""));
   }
 
   @Test
   public void splitTest3() {
     List<String> res;
     res = LibParser.split("\"A,B,C\",", ',', '\"');
-    Assert.assertTrue(res.size() == 2);
-    Assert.assertTrue(res.get(0).equals("A,B,C"));
-    Assert.assertTrue(res.get(1).equals(""));
+    Assertions.assertTrue(res.size() == 2);
+    Assertions.assertTrue(res.get(0).equals("A,B,C"));
+    Assertions.assertTrue(res.get(1).equals(""));
   }
 
   @Test
   public void splitTest4() {
     List<String> res;
     res = LibParser.split("=\"10\"\"x10\"\"\",1", ',', '\"');
-    Assert.assertTrue(res.size() == 2);
-    Assert.assertTrue(res.get(0).equals("=10\"x10\""));
-    Assert.assertTrue(res.get(1).equals("1"));
+    Assertions.assertTrue(res.size() == 2);
+    Assertions.assertTrue(res.get(0).equals("=10\"x10\""));
+    Assertions.assertTrue(res.get(1).equals("1"));
   }
 
   @Test
   public void splitSpaces() {
     final String val = "     A     C       B  ";
     List<String> c = LibParser.splitWithSpaces(val, -1);
-    Assert.assertTrue((c != null) && (c.size() == 3));
+    Assertions.assertTrue((c != null) && (c.size() == 3));
     c = LibParser.splitWithSpaces(val, 3);
-    Assert.assertTrue((c != null) && (c.size() == 3));
+    Assertions.assertTrue((c != null) && (c.size() == 3));
     c = LibParser.splitWithSpaces(val, 4);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
     c = LibParser.splitWithSpaces(null, 1);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
     c = LibParser.splitWithSpaces("A", 0);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
   }
 
   @Test
   public void splitSeparator() {
     final String val = ",A,,C,B  ";
     List<String> c = LibParser.splitWithSep(val, ',', -1);
-    Assert.assertTrue((c != null) && (c.size() == 5));
+    Assertions.assertTrue((c != null) && (c.size() == 5));
     c = LibParser.splitWithSep(val, ',', 3);
-    Assert.assertTrue((c != null) && (c.size() == 3));
+    Assertions.assertTrue((c != null) && (c.size() == 3));
     c = LibParser.splitWithSep(null, ',', 1);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
     c = LibParser.splitWithSep("A", ',', 0);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
   }
 
   @Test
   public void splitSeparator2() {
     final String val = "A|B|C|D|E||";
     List<String> c = LibParser.splitWithSep(val, '|', -1);
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == 7);
-    Assert.assertTrue(c.get(0).equals("A"));
-    Assert.assertTrue(c.get(1).equals("B"));
-    Assert.assertTrue(c.get(2).equals("C"));
-    Assert.assertTrue(c.get(3).equals("D"));
-    Assert.assertTrue(c.get(4).equals("E"));
-    Assert.assertTrue(c.get(5).equals(""));
-    Assert.assertTrue(c.get(6).equals(""));
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == 7);
+    Assertions.assertTrue(c.get(0).equals("A"));
+    Assertions.assertTrue(c.get(1).equals("B"));
+    Assertions.assertTrue(c.get(2).equals("C"));
+    Assertions.assertTrue(c.get(3).equals("D"));
+    Assertions.assertTrue(c.get(4).equals("E"));
+    Assertions.assertTrue(c.get(5).equals(""));
+    Assertions.assertTrue(c.get(6).equals(""));
   }
   
 
@@ -109,36 +109,36 @@ public class TestLibParser {
   public void splitWebLog() {
     final String val = "abc 123 - \"abc \"\"123\"\"\" [1/1/2000 10:00] \"zzz\" 1 \"\\\"A\\\"\" -1";
     List<String> c = LibParser.splitWebLog(val);
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == 9);
-    Assert.assertTrue(c.get(0).equals("abc"));
-    Assert.assertTrue(c.get(1).equals("123"));
-    Assert.assertTrue(c.get(2).equals(""));
-    Assert.assertTrue(c.get(3).equals("abc \"123\""));
-    Assert.assertTrue(c.get(4).equals("1/1/2000 10:00"));
-    Assert.assertTrue(c.get(5).equals("zzz"));
-    Assert.assertTrue(c.get(6).equals("1"));
-    Assert.assertTrue(c.get(7).equals("\"A\""));
-    Assert.assertTrue(c.get(8).equals("-1"));
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == 9);
+    Assertions.assertTrue(c.get(0).equals("abc"));
+    Assertions.assertTrue(c.get(1).equals("123"));
+    Assertions.assertTrue(c.get(2).equals(""));
+    Assertions.assertTrue(c.get(3).equals("abc \"123\""));
+    Assertions.assertTrue(c.get(4).equals("1/1/2000 10:00"));
+    Assertions.assertTrue(c.get(5).equals("zzz"));
+    Assertions.assertTrue(c.get(6).equals("1"));
+    Assertions.assertTrue(c.get(7).equals("\"A\""));
+    Assertions.assertTrue(c.get(8).equals("-1"));
     c = LibParser.splitWebLog(null);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
   }
 
   @Test
   public void splitWebLogBIR() {
     final String val = "1.2.3.4 - - [11/Mar/2023:23:04:03 +0100] \"GET /\\\\/moin_static182/modern/css/print.css HTTP/1.0\" 403 34";
     List<String> c = LibParser.splitWebLog(val);
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == 7);
-    Assert.assertTrue(c.get(0).equals("1.2.3.4"));
-    Assert.assertTrue(c.get(1).equals(""));
-    Assert.assertTrue(c.get(2).equals(""));
-    Assert.assertTrue(c.get(3).equals("11/Mar/2023:23:04:03 +0100"));
-    Assert.assertTrue(c.get(4).equals("GET /\\\\/moin_static182/modern/css/print.css HTTP/1.0"));
-    Assert.assertTrue(c.get(5).equals("403"));
-    Assert.assertTrue(c.get(6).equals("34"));
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == 7);
+    Assertions.assertTrue(c.get(0).equals("1.2.3.4"));
+    Assertions.assertTrue(c.get(1).equals(""));
+    Assertions.assertTrue(c.get(2).equals(""));
+    Assertions.assertTrue(c.get(3).equals("11/Mar/2023:23:04:03 +0100"));
+    Assertions.assertTrue(c.get(4).equals("GET /\\\\/moin_static182/modern/css/print.css HTTP/1.0"));
+    Assertions.assertTrue(c.get(5).equals("403"));
+    Assertions.assertTrue(c.get(6).equals("34"));
     c = LibParser.splitWebLog(null);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
   }
 
   
@@ -146,27 +146,27 @@ public class TestLibParser {
   public void splitAltLog() {
     List<String> c;
     c = LibParser.splitAltLog(null, 3, ' ', '[', ']');
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
     final String val = "field1 field2 [tag1] [tag[2]] [tag3] field3 last field";
     // output list is: "filed1" "field2" "tag1" "tag[2]" "tag3" "field3" "last field"
     c = LibParser.splitAltLog(val, 3, ' ', '[', ']');
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == 7);
-    Assert.assertTrue(c.get(0).equals("field1"));
-    Assert.assertTrue(c.get(1).equals("field2"));
-    Assert.assertTrue(c.get(2).equals("tag1"));
-    Assert.assertTrue(c.get(3).equals("tag[2]"));
-    Assert.assertTrue(c.get(4).equals("tag3"));
-    Assert.assertTrue(c.get(5).equals("field3"));
-    Assert.assertTrue(c.get(6).equals("last field"));
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == 7);
+    Assertions.assertTrue(c.get(0).equals("field1"));
+    Assertions.assertTrue(c.get(1).equals("field2"));
+    Assertions.assertTrue(c.get(2).equals("tag1"));
+    Assertions.assertTrue(c.get(3).equals("tag[2]"));
+    Assertions.assertTrue(c.get(4).equals("tag3"));
+    Assertions.assertTrue(c.get(5).equals("field3"));
+    Assertions.assertTrue(c.get(6).equals("last field"));
   }
 
   private void check(String row, String[] output) {
     List<String> c = LibParser.splitOptAndMessage(row, ' ', ':', '-');
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == output.length);
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == output.length);
     for (int i = 0; i < output.length; i++) {
-      Assert.assertTrue(c.get(i).equals(output[i]));
+      Assertions.assertTrue(c.get(i).equals(output[i]));
     }
   }
 
@@ -174,7 +174,7 @@ public class TestLibParser {
   public void splitOptMessage() {
     List<String> c;
     c = LibParser.splitOptAndMessage(null, ' ', ':', '-');
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
     check("opt : message", new String[] {
         "opt", "message"
     });
@@ -211,12 +211,12 @@ public class TestLibParser {
 
   private void checkTags(String row, String[] output) {
     Tags c = LibParser.splitTagAndMessage(row, ' ', '[', ']', ':', NAMES);
-    Assert.assertTrue(c != null);
+    Assertions.assertTrue(c != null);
     c.setTagFormat("%s:%s");
     List<String> vals = c.getTags();
-    Assert.assertTrue(vals.size() == output.length);
+    Assertions.assertTrue(vals.size() == output.length);
     for (int i = 0; i < output.length; i++) {
-      Assert.assertTrue(vals.get(i).equals(output[i]));
+      Assertions.assertTrue(vals.get(i).equals(output[i]));
     }
   }
 
@@ -224,7 +224,7 @@ public class TestLibParser {
   public void splitTagAndMessage() {
     Tags c;
     c = LibParser.splitTagAndMessage(null, ' ', '[', ']', ':', NAMES);
-    Assert.assertTrue((c == null));
+    Assertions.assertTrue((c == null));
     checkTags("[ ] [ a : x ]", new String[] {
         "F1:", "a:x"
     });

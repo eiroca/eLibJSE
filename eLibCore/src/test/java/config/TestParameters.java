@@ -18,8 +18,8 @@ package config;
 
 import java.util.HashMap;
 import java.util.Map;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import net.eiroca.library.config.Parameters;
 import net.eiroca.library.config.parameter.IntegerParameter;
 import net.eiroca.library.config.parameter.StringParameter;
@@ -133,31 +133,31 @@ public class TestParameters {
 
   @Test
   public void configTest1() {
-    Assert.assertEquals(p1.get(), "1");
-    Assert.assertEquals((long)p2.get(), 2);
-    Assert.assertEquals((long)p3.get(), 3);
-    Assert.assertEquals((long)p4.get(), 4);
+    Assertions.assertEquals(p1.get(), "1");
+    Assertions.assertEquals((long)p2.get(), 2);
+    Assertions.assertEquals((long)p3.get(), 3);
+    Assertions.assertEquals((long)p4.get(), 4);
   }
 
   @Test
   public void configTest2() {
     final Cofing2 config = new Cofing2();
     params.saveConfig(config);
-    Assert.assertEquals(config.f1, "1");
-    Assert.assertEquals(config.f2, 2);
-    Assert.assertEquals(config.x, 3);
-    Assert.assertEquals(config.p, -1);
+    Assertions.assertEquals(config.f1, "1");
+    Assertions.assertEquals(config.f2, 2);
+    Assertions.assertEquals(config.x, 3);
+    Assertions.assertEquals(config.p, -1);
   }
 
   @Test
   public void configTest3() {
     final Cofing3 config = new Cofing3();
     params2.saveConfig(config, "_", true, true);
-    Assert.assertEquals(config.a, 1);
-    Assert.assertEquals(config.getA(), 0);
-    Assert.assertEquals(config.getB(), 0);
-    Assert.assertEquals(config.getC(), 0);
-    Assert.assertEquals(config.getD(), 0);
+    Assertions.assertEquals(config.a, 1);
+    Assertions.assertEquals(config.getA(), 0);
+    Assertions.assertEquals(config.getB(), 0);
+    Assertions.assertEquals(config.getC(), 0);
+    Assertions.assertEquals(config.getD(), 0);
   }
 
   @Test
@@ -166,15 +166,15 @@ public class TestParameters {
     final Cofing2 config = new Cofing2();
     params.loadConfig(data, null);
     params.saveConfig(config, null, true, true);
-    Assert.assertEquals(config.z, null);
+    Assertions.assertEquals(config.z, null);
     data.put("z", "");
     params.loadConfig(data, null);
     params.saveConfig(config, null, true, true);
-    Assert.assertEquals(config.z, null);
+    Assertions.assertEquals(config.z, null);
     data.put("z", "x");
     params.loadConfig(data, null);
     params.saveConfig(config, null, true, true);
-    Assert.assertEquals(config.z, "x");
+    Assertions.assertEquals(config.z, "x");
   }
 
 }

@@ -16,8 +16,8 @@
  **/
 package metrics;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import net.eiroca.library.metrics.Measure;
 import net.eiroca.library.metrics.Statistic;
 import net.eiroca.library.metrics.datum.StatisticDatum;
@@ -27,7 +27,7 @@ public class TestMetrics {
   private static final double ZERO = 0.0000001;
 
   private void assertEqual(final double a, final double b) {
-    Assert.assertTrue((a - b) < TestMetrics.ZERO);
+    Assertions.assertTrue((a - b) < TestMetrics.ZERO);
   }
 
   @Test
@@ -65,7 +65,7 @@ public class TestMetrics {
     s.setValue(4);
     final String expected = "{\"value\":4.0,\"splittings\":{\"Split1\":{\"splittings\":{\"A\":{\"value\":2.0},\"B\":{\"value\":2.0}}},\"Split2\":{\"value\":4.0}}}";
     final String json = m.toString();
-    Assert.assertTrue(expected.equals(json));
+    Assertions.assertTrue(expected.equals(json));
   }
 
   @Test
@@ -80,7 +80,7 @@ public class TestMetrics {
     s.setValue(4);
     final String expected = "{\"value\":{\"count\":2,\"first\":1.0,\"last\":3.0,\"min\":1.0,\"max\":3.0,\"sumX\":4.0,\"sumX2\":10.0,\"sumX3\":28.0},\"splittings\":{\"Split1\":{\"splittings\":{\"A\":{\"value\":{\"count\":1,\"first\":2.0,\"last\":2.0,\"min\":2.0,\"max\":2.0,\"sumX\":2.0,\"sumX2\":4.0,\"sumX3\":8.0}},\"B\":{\"value\":{\"count\":1,\"first\":2.0,\"last\":2.0,\"min\":2.0,\"max\":2.0,\"sumX\":2.0,\"sumX2\":4.0,\"sumX3\":8.0}}}},\"Split2\":{\"value\":{\"count\":1,\"first\":4.0,\"last\":4.0,\"min\":4.0,\"max\":4.0,\"sumX\":4.0,\"sumX2\":16.0,\"sumX3\":64.0}}}}";
     final String json = m.toString();
-    Assert.assertTrue(expected.equals(json));
+    Assertions.assertTrue(expected.equals(json));
   }
 
   @Test

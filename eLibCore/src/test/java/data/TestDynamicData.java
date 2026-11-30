@@ -17,10 +17,10 @@
 package data;
 
 import static java.lang.String.valueOf;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import net.eiroca.library.data.DynamicData;
 
 public class TestDynamicData {
@@ -32,11 +32,11 @@ public class TestDynamicData {
 
   }
 
-  @Before
+  @BeforeEach
   public void setUp() {
   }
 
-  @After
+  @AfterEach
   public void tearDown() {
   }
 
@@ -46,11 +46,11 @@ public class TestDynamicData {
     obj.set("x", "x");
     obj.set("fieldS", "S");
     obj.set("fieldI", 1);
-    Assert.assertEquals(obj.get("x"), "x");
-    Assert.assertEquals(obj.fieldS, "S");
-    Assert.assertEquals(String.valueOf(obj.fieldI), valueOf(1));
+    Assertions.assertEquals(obj.get("x"), "x");
+    Assertions.assertEquals(obj.fieldS, "S");
+    Assertions.assertEquals(String.valueOf(obj.fieldI), valueOf(1));
     obj.removeExt("x");
-    Assert.assertEquals(obj.get("x", "?"), "?");
+    Assertions.assertEquals(obj.get("x", "?"), "?");
   }
 
   @Test
@@ -65,9 +65,9 @@ public class TestDynamicData {
     String x = copy.get("x", "?");
     String s = copy.get("fieldS");
     Integer i = copy.get("fieldI");
-    Assert.assertEquals(x, "?");
-    Assert.assertEquals(s, "S");
-    Assert.assertTrue(i == 1);
+    Assertions.assertEquals(x, "?");
+    Assertions.assertEquals(s, "S");
+    Assertions.assertTrue(i == 1);
   }
 
 }

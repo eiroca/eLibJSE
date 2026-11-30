@@ -41,8 +41,14 @@ public class ServerContext extends Context {
         pwd = provider.getPlainPassword(result);
       }
       if (pwd == null) {
-        final Base64 base64 = new Base64();
-        pwd = new String(base64.decode(result.getBytes()));
+        try {
+          final Base64 base64 = new Base64();
+          pwd = new String(base64.decode(result.getBytes()));
+        }
+        catch (final Exception e) {
+          // Base64 decode failed - return null to indicate no password found
+          this.debug("Config password decode failed for " + propName + ": " + e.getMessage(), e);
+        }
       }
     }
     return pwd;

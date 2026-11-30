@@ -69,7 +69,7 @@
     <jetty.version>9.4.51.v20230217</jetty.version>
     <joda-time.version>2.9.9</joda-time.version>
     <json.version>20260814</json.version>
-    <junit.version>4.13.2</junit.version>
+    <junit.version>5.11.4</junit.version>
     <kafka.version>2.3.1</kafka.version>
     <kite.version>1.1.0</kite.version>
     <kudu.version>1.10.0</kudu.version>
@@ -142,7 +142,7 @@
     <mvn-surefire-plugin.version>3.5.2</mvn-surefire-plugin.version>
     <mvn-versions-plugin.version>2.21.0</mvn-versions-plugin.version>
     <!-- compile & test  -->
-    <junit.version>4.13.2</junit.version>
+    <junit.version>5.11.4</junit.version>
     <servlet.version>4.0.1</servlet.version>
     <maven.compiler.source>${jdk.version}</maven.compiler.source>
     <maven.compiler.target>${jdk.version}</maven.compiler.target>
@@ -233,8 +233,8 @@
   </build>
   <dependencies>
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
       <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>

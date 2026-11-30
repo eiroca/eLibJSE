@@ -16,11 +16,11 @@
  **/
 package gson;
 
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.HashMap;
 import java.util.Map;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import com.google.gson.JsonObject;
 import net.eiroca.ext.library.gson.LibGson;
 import net.eiroca.library.data.Tags;

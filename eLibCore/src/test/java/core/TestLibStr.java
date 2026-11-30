@@ -16,8 +16,8 @@
  **/
 package core;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import net.eiroca.library.core.LibStr;
 
 public class TestLibStr {
@@ -26,9 +26,9 @@ public class TestLibStr {
   public void lowerTest() {
     String res;
     res = LibStr.lower(null);
-    Assert.assertTrue(res == null);
+    Assertions.assertTrue(res == null);
     res = LibStr.lower("AbC");
-    Assert.assertTrue(res.equals("abc"));
+    Assertions.assertTrue(res.equals("abc"));
   }
 
 }

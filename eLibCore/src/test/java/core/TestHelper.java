@@ -17,8 +17,8 @@
 package core;
 
 import java.util.Properties;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import net.eiroca.library.core.Helper;
 
 public class TestHelper {
@@ -28,7 +28,7 @@ public class TestHelper {
     final String expexted = "OK";
     final StringBuilder concatenated = new StringBuilder();
     Helper.concatenate(concatenated, null, "", "OK", "", null);
-    Assert.assertEquals(expexted, concatenated.toString());
+    Assertions.assertEquals(expexted, concatenated.toString());
   }
 
   @Test
@@ -38,15 +38,15 @@ public class TestHelper {
     Properties c = Helper.mergeProperties(a, new Properties[] {
         b
     }, null);
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == 2);
-    Assert.assertTrue(c.getProperty("A").equals("1"));
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == 2);
+    Assertions.assertTrue(c.getProperty("A").equals("1"));
     c = Helper.mergeProperties(b, new Properties[] {
         a
     }, null);
-    Assert.assertTrue(c != null);
-    Assert.assertTrue(c.size() == 2);
-    Assert.assertTrue(c.getProperty("A").equals("2"));
+    Assertions.assertTrue(c != null);
+    Assertions.assertTrue(c.size() == 2);
+    Assertions.assertTrue(c.getProperty("A").equals("2"));
   }
 
 }
