@@ -105,8 +105,27 @@ public class EventRule {
     return filters;
   }
 
+  public void addFilter(final EventFilter filter) {
+    if (filter != null) {
+      filters.add(filter);
+    }
+  }
+
+  public Set<DatumCheck> getChecks() {
+    return new HashSet<>(checks);
+  }
+
+  public Set<String> getEnabledConnectors() {
+    return new HashSet<>(enabledConnectors);
+  }
+
   public void addCheck(final DatumCheck chk) {
     checks.add(chk);
+  }
+
+  public boolean isTriggered(final IDatum d) {
+    final Set<DatumCheck> v = violations(d);
+    return (v != null) && !v.isEmpty();
   }
 
   public Set<DatumCheck> violations(final IDatum d) {

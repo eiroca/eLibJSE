@@ -48,6 +48,9 @@ public class RuleEngine {
   private final Map<String, EventRule> cache = new HashMap<>();
 
   public void loadRules(final Properties config) {
+    ruleSet.clear();
+    cache.clear();
+    hashKeys.clear();
     final Map<String, EventRule> alias = new TreeMap<>();
     final String defExporters = config.getProperty(RuleEngine.CONFIG_DEFAULT_EXPORTERS);
     if (defExporters != null) {
@@ -212,6 +215,10 @@ public class RuleEngine {
       first = false;
     }
     return hash.toString();
+  }
+
+  public List<EventRule> getRules() {
+    return new ArrayList<>(ruleSet);
   }
 
 }
